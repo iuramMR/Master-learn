@@ -1,4 +1,4 @@
-# python-learning
+# Master-learn
 
 Python / Git / 数据分析学习练习仓库。按学习阶段组织，每个阶段一个目录，持续更新。
 
