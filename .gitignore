@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .idea/
 .vscode/
+
+# 运行产物
+result.csv

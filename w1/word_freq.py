@@ -1,22 +1,3 @@
-import string
-
-# path = 'input.txt'
-#
-# with open(path, 'r', encoding='utf-8') as f:
-#     text = f.read()
-#
-# text = text.lower()
-# text = text.translate(str.maketrans('', '', string.punctuation))
-# word = text.split()
-#
-# counter = {}
-# for w in word:
-#     counter[w] = counter.get(w, 0) + 1
-#
-# top20 = sorted(counter.items(),key = lambda kv:(-kv[1],kv[0]))[:20]
-# for word, count in top20:
-#     print(f'{word: <6}{count}')
-
 import sys
 import string
 from collections import Counter
@@ -37,7 +18,7 @@ def top_words(counter, n=20):
 
 def main():
     if len(sys.argv) < 2:
-        print("用法：python word_freq.py <文件路径>")
+        print("用法：python word_freq-choose.py <文件路径>")
         sys.exit(1)
 
     path = sys.argv[1]
@@ -49,7 +30,7 @@ def main():
         sys.exit(1)
 
     counter = count_words(text)
-    print(f"共{len(counter)}个不同的，以下是词频Top 20：")
+    print(f" 共{len(counter)}  个不同的，以下是词Top 20：")
     for word, count in top_words(counter):
         print(f"{word:<12}{count}")
 
