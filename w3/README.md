@@ -16,8 +16,25 @@
 2. 胸痛类型：类型 4（无症状）最多，144 人（47.5%），类型 1（典型心绞痛）最少，23 人（7.6%）；
 四组平均胆固醇在 237.1~250.5 之间，差别不大，类型 4 略高（250.5）。
 3. 血管狭窄程度：0 级（无心脏病迹象）最多，164 人（54.1%）；4 级最少，13 人（4.3%）。五组平均最大心率在 132.1~158.4 之间，0 级最高（158.4）。
+补充：把 `num > 0` 合并为「患病」，患者 139 人，占 45.9%。
 
-## 运行
+## 怎么复现
+环境：DL313（Python 3.13，pandas 3.1.1，matplotlib 3.11.2；需要时 `pip install pandas matplotlib`）
 ```bash
 python 1.data_analysis.py
 ```
+
+## 数据集
+- 来源：UCI Machine Learning Repository · Heart Disease（Cleveland）
+  https://archive.ics.uci.edu/dataset/45/heart+disease
+- 规模：303 行 × 14 列
+- 目标列 `num`：0 = 无心脏病迹象，1–4 = 血管狭窄程度（越大约重）；`num > 0` 视为患病
+- 各字段含义见 `数据集说明.md` 与脚本顶部注释
+
+## 文件
+- `heart_disease_cleveland.csv`：原始数据（303 行 × 14 列）
+- `1.data_analysis.py`：分析脚本（读数据 → 处理缺失 → 3 个统计 → 2 张图 → 导出 CSV）
+- `num_bar.png`：图 1，`num` 各等级人数柱状图（164 / 55 / 36 / 35 / 13）
+- `age_hist.png`：图 2，年龄分布直方图（30–77 岁）
+- `heart_clean.csv`：清洗后数据（fillna 后 303 行，新增 `患病` 列，共 15 列）
+- `README.md`：本文件

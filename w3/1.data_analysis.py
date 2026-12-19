@@ -14,6 +14,7 @@
 # num: 诊断结果（0=无心脏病迹象，1–4=由轻到重）
 
 import pandas as pd
+import matplotlib.pyplot as plt
 
 df = pd.read_csv('heart_disease_cleveland.csv')
 print(df.head())
@@ -48,3 +49,21 @@ print(g3)
 
 df['患病'] = (df['num'] > 0).astype(int)
 print(df['患病'].value_counts(normalize=True).mul(100).round(1))
+
+plt.figure(figsize=(8, 5))
+plt.bar(g3.index.astype(str), g3['count'])
+plt.title('Number of patients by num')
+plt.xlabel('num (0 = no disease)')
+plt.ylabel('Number of patients')
+plt.savefig('num_bar.png', dpi=150)
+plt.close()
+
+plt.figure(figsize=(8, 5))
+plt.hist(df['age'], bins= 10)
+plt.title('Age distribution')
+plt.xlabel('Age (years)')
+plt.ylabel('Number of patients')
+plt.savefig('age_hist.png', dpi=150)
+plt.close()
+
+df.to_csv('heart_clean.csv', index=False, encoding='utf-8-sig')
