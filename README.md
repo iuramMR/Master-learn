@@ -17,7 +17,7 @@ Python / Git / Linux / 数据分析 / PyTorch 学习练习仓库。
 | W7 | 11.23–11.29 | SQL 与数据库基础 | `w07/` | 待做 |
 | W8 | 11.30–12.06 | Python 工程化（一） | `w08/` | 未开始 |
 | W9 | 12.07–12.13 | 工程化（二）：大模型 API + pytest | `w09/` | 未开始 |
-| 计划外 | — | FastAPI 词频接口（W18 服务化前置） | `extra/wordfreq-api/` | 待建 |
+| 计划外 | — | FastAPI 词频接口（W18 服务化前置） | [`extra/wordfreq-api/`](extra/wordfreq-api/) | ✅ |
 
 ## 运行
 
