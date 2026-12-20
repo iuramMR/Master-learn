@@ -1,5 +1,5 @@
-from fastapi import FastAPI
-from pydantic import BaseModel
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
 from wordfreq import count_words, top_words
 
 app = FastAPI()
@@ -7,8 +7,11 @@ app = FastAPI()
 
 class AnalyzeRequest(BaseModel):
     text: str
-    n: int = 10
+    n: int = Field(10, ge=1, le=100)
 
+
+def bad_request(code, message):
+    return HTTPException(status_code=400, detail={"code": code, "message": message})
 
 @app.get('/health')
 def health():
@@ -17,6 +20,8 @@ def health():
 
 @app.post('/analyze')
 def analyze(request: AnalyzeRequest):
+    if not request.text.strip():
+        raise bad_request("EMPTY_TEXT", "text 不能为空")
     counter = count_words(request.text)
     rows = top_words(counter, request.n)
     tmp = []
